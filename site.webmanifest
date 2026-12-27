@@ -1,0 +1,20 @@
+{
+  "name": "Marco Caporaletti",
+  "short_name": "MC",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2A2A2A",
+  "theme_color": "#2A2A2A",
+  "icons": [
+    {
+      "src": "/assets/img/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+/* Marco Caporaletti — portfolio. No trackers, no third-party scripts. */
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  let T = {};
+  try { T = JSON.parse(($('#i18n') || {}).textContent || '{}'); } catch (e) { T = {}; }
+  const show = (el, on) => { el.hidden = !on; el.style.display = on ? '' : 'none'; };
+  const store = {
+    get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* private mode: ignore */ } },
+  };
+
+  /* ---------- animations on / off ---------- */
+  const root = $('.s2') || $('.pp');
+  const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const saved = store.get('motion');
+  let motion = saved == null ? !(reduce && reduce.matches) : saved === 'on';
+  function applyMotion() {
+    if (root) root.classList.toggle('still', !motion);
+    $$('[data-if="motionOn"]').forEach((e) => show(e, motion));
+    $$('[data-if="motionOff"]').forEach((e) => show(e, !motion));
+    const b = $('[data-act="toggleMotion"]');
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(!motion));
+    if (T.motionAria) b.setAttribute('aria-label', T.motionAria[motion ? 0 : 1]);
+    const t = $('[data-t="motionTxt"]', b);
+    if (t && T.motionTxt) t.textContent = T.motionTxt[motion ? 0 : 1];
+  }
+  applyMotion();
+  if (reduce && saved == null && reduce.addEventListener) {
+    reduce.addEventListener('change', (e) => { if (store.get('motion') == null) { motion = !e.matches; applyMotion(); } });
+  }
+
+  /* ---------- mobile menu ---------- */
+  let menuOpen = false;
+  function applyMenu() {
+    $$('[data-if="menuOpen"]').forEach((e) => show(e, menuOpen));
+    const b = $('[data-act="toggleMenu"]');
+    if (!b) return;
+    b.setAttribute('aria-expanded', String(menuOpen));
+    const t = $('[data-t="menuLabel"]', b);
+    if (t && T.menuLabel) t.textContent = T.menuLabel[menuOpen ? 1 : 0];
+  }
+
+  /* ---------- order of the work ---------- */
+  let oldFirst = false;
+  function applyOrder(animate) {
+    const pile = $('[data-pile]');
+    if (!pile) return;
+    const cards = $$('.wk', pile).reverse();
+    const n = cards.length;
+    cards.forEach((c, i) => {
+      const d = n - 1 - 2 * i;
+      c.classList.remove('po', 'pe');
+      c.classList.add(i % 2 ? 'pe' : 'po');
+      c.style.setProperty('--d', String(d));
+      c.style.setProperty('--k', i % 2 ? '1' : '-1');
+      c.style.zIndex = String(10 - Math.abs(d));
+      c.style.animationName = 'none';
+      pile.appendChild(c);
+    });
+    if (animate && motion) {
+      void pile.offsetWidth; // restart the swap animation
+      cards.forEach((c) => { c.style.animationName = oldFirst ? 'swA' : 'swB'; });
+    }
+    const b = $('[data-act="toggleOrder"]');
+    if (!b) return;
+    if (T.orderLabel) b.setAttribute('aria-label', T.orderLabel[oldFirst ? 1 : 0]);
+    const t = $('[data-t="orderHint"]', b);
+    if (t && T.orderHint) t.textContent = T.orderHint[oldFirst ? 1 : 0];
+  }
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-act]');
+    if (a) {
+      const act = a.getAttribute('data-act');
+      if (act === 'toggleMotion') { motion = !motion; store.set('motion', motion ? 'on' : 'off'); applyMotion(); }
+      else if (act === 'toggleMenu') { menuOpen = !menuOpen; applyMenu(); }
+      else if (act === 'toggleOrder') { oldFirst = !oldFirst; applyOrder(true); }
+      return;
+    }
+    if (menuOpen && e.target.closest('[data-if="menuOpen"] a')) { menuOpen = false; applyMenu(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuOpen) { menuOpen = false; applyMenu(); const b = $('[data-act="toggleMenu"]'); if (b) b.focus(); }
+  });
+
+  /* ---------- project request form ---------- */
+  const form = $('[data-form]');
+  if (form) {
+    const msg = $('.formMsg', form);
+    const btn = $('button[type="submit"]', form);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const data = new FormData(form);
+      if (data.get('_gotcha')) return; // spam bot
+      const action = form.getAttribute('action') || '';
+      if (action.indexOf('FORMSPREE_ID') !== -1) {
+        // form service not set up yet: open the visitor's mail app instead
+        const body = `Nome: ${data.get('nome')}\nEmail: ${data.get('email')}\nTipo: ${data.get('tipo')}\n\n${data.get('messaggio')}`;
+        window.location.href = 'mailto:marco@marcocaporaletti.it?subject=' + encodeURIComponent('Richiesta progetto') + '&body=' + encodeURIComponent(body);
+        return;
+      }
+      if (btn) btn.disabled = true;
+      if (msg) msg.textContent = T.sending || '';
+      try {
+        const res = await fetch(action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        if (msg) msg.textContent = T.sent || 'OK';
+      } catch (err) {
+        if (msg) msg.textContent = T.fail || 'Error';
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  }
+})();
