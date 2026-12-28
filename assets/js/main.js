@@ -18,6 +18,8 @@
   let motion = saved == null ? !(reduce && reduce.matches) : saved === 'on';
   function applyMotion() {
     if (root) root.classList.toggle('still', !motion);
+    document.documentElement.classList.toggle('still', !motion);
+    document.documentElement.classList.toggle('motion', motion);
     $$('[data-if="motionOn"]').forEach((e) => show(e, motion));
     $$('[data-if="motionOff"]').forEach((e) => show(e, !motion));
     const b = $('[data-act="toggleMotion"]');
@@ -110,6 +112,11 @@
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
         if (msg) msg.textContent = T.sent || 'OK';
+        const old = $('.stampa', form); if (old) old.remove();
+        const st = document.createElement('span');
+        st.className = 'stampa'; st.setAttribute('aria-hidden', 'true');
+        st.textContent = document.documentElement.lang === 'en' ? 'Let’s print!' : 'Si stampa!';
+        form.appendChild(st);
       } catch (err) {
         if (msg) msg.textContent = T.fail || 'Error';
       } finally {
@@ -117,4 +124,47 @@
       }
     });
   }
+})();
+
+// Voce di menu attiva: la pillola gialla segue il clic e lo scorrimento
+(function () {
+  var ids = ['lavori', 'about', 'richiesta'];
+  var secs = ids.map(function (id) { return document.getElementById(id); });
+  var links = document.querySelectorAll('.nl, .mn');
+  var nav = document.querySelector('.links');
+  var pill = nav && nav.querySelector('.pill');
+  var html = document.documentElement;
+  function scrolled() { html.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', scrolled, { passive: true }); scrolled();
+  if (!links.length || !secs[0]) return;
+  var cur = null, lock = 0;
+  function movePill() {
+    if (!pill) return;
+    var a = cur ? nav.querySelector('a[href="#' + cur + '"]') : null;
+    if (!a || !a.offsetWidth) { pill.style.opacity = '0'; return; }
+    pill.style.width = a.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+    pill.style.opacity = '1';
+  }
+  function set(id) {
+    if (id === cur) return; cur = id;
+    links.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    movePill();
+  }
+  function spy() {
+    if (Date.now() < lock) return;
+    var lim = window.innerHeight * 0.35, id = '';
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= lim) id = ids[i]; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) id = 'richiesta';
+    set(id);
+  }
+  links.forEach(function (a) { a.addEventListener('click', function () { lock = Date.now() + 900; set(a.getAttribute('href').slice(1)); }); });
+  window.addEventListener('scroll', spy, { passive: true });
+  window.addEventListener('resize', function () { movePill(); spy(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+  spy();
 })();

@@ -23,6 +23,7 @@
 <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/motion.css">
 <style>
 
 body{margin:0;background:#161616}
@@ -35,7 +36,7 @@ a{color:#F2F2F2}a:hover{color:#FFE500}.s2 form a,.s2 .pc a{color:#161616}.s2 foo
 .s2{container:s2/inline-size;width:100%;overflow:clip;background:#2A2A2A;color:#F2F2F2;font-family:'Inter Tight',sans-serif}.s2 *{box-sizing:border-box}.s2 button,.s2 input,.s2 select,.s2 textarea{font:inherit}
 .wrap{padding-inline:clamp(20px,5cqw,64px)}.anton{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.88}.ser{font-family:Newsreader,serif;font-style:italic;font-weight:400}.cap{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.stick{position:sticky;top:0;z-index:40;background:transparent;pointer-events:none}.stick > *{pointer-events:auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px;pointer-events:none}.nav > *{pointer-events:auto}.chip{background:#161616;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25)}.links{display:flex;gap:24px;align-items:center;padding:4px 4px 4px 24px}.menuBtn,.mnav{display:none}
+.stick{position:sticky;top:0;z-index:40;background:transparent;pointer-events:none}.stick > *{pointer-events:auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px;pointer-events:none}.nav > *{pointer-events:auto}.chip{background:#161616;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25)}.links{display:flex;gap:4px;align-items:center;padding:4px}.nl{text-decoration:none;padding:12px 20px;border-radius:999px;transition:background-color .3s ease,color .3s ease}.nl.on,.nl.on:hover{color:#161616}.mn{text-decoration:none}.mn.on{color:#FFE500}.still .nl{transition:none}.menuBtn,.mnav{display:none}
 .stage{position:relative;margin-block:32px}.stage{display:flex;align-items:center;justify-content:space-between;gap:24px}.hname{font-size:11cqw}.cut{flex:0 0 24%;align-self:center;margin:0 2% 0 0;position:relative;aspect-ratio:4/5;touch-action:pan-y}.cut .ph{position:absolute;inset:0;border:2px dashed rgba(242,242,242,.45);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}.cut[data-ready='1'] .ph{display:none}
 @container s2 (max-width:560px){.stage{flex-direction:column;gap:0}.hname{font-size:16cqw}.cut{width:64%;align-self:flex-start;margin:0 0 6% 4%}}.cm{--co:calc(-1 * clamp(10px,1.1cqw,14px));position:absolute;width:clamp(14px,1.7cqw,22px);height:clamp(14px,1.7cqw,22px);border-color:#F2F2F2;border-style:solid;border-width:0}.tl{left:var(--co);top:var(--co);border-right-width:1.5px;border-bottom-width:1.5px}.tr{right:var(--co);top:var(--co);border-left-width:1.5px;border-bottom-width:1.5px}.bl{left:var(--co);bottom:var(--co);border-right-width:1.5px;border-top-width:1.5px}.br{right:var(--co);bottom:var(--co);border-left-width:1.5px;border-top-width:1.5px}
 .heroFoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:baseline}
@@ -74,22 +75,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <div class="stick">
 <header class="wrap nav">
-<a href="/en/" aria-label="Marco Caporaletti, home" class="anton chip" style="font-size: clamp(22px, 2.2cqw, 28px); text-decoration: none; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px">MC<span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #FFE500; box-shadow: none"></span></a>
-<nav class="links chip" aria-label="Principale" style="font-size: 16px; font-weight: 600">
-<a href="#lavori" style="text-decoration: none">Work</a>
-<a href="#about" style="text-decoration: none">About</a>
-<a href="#richiesta" style="text-decoration: none; background: #FFE500; color: #161616; padding: 12px 20px; border-radius: 999px">Start a project</a>
+<a href="/en/" aria-label="Marco Caporaletti, home" class="mcl anton chip" style="font-size: clamp(22px, 2.2cqw, 28px); text-decoration: none; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px">MC<span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #FFE500; box-shadow: none"></span></a>
+<nav class="links chip" aria-label="Main" style="font-size: 16px; font-weight: 600">
+<span class="pill" aria-hidden="true"></span>
+<a href="#lavori" class="nl">Work</a>
+<a href="#about" class="nl">About</a>
+<a href="#richiesta" class="nl">Start a project</a>
 </nav>
 <div style="display: flex; gap: 8px; align-items: center">
-<a href="/" hreflang="it" lang="it" aria-label="Passa all’italiano" style="min-height: 44px; min-width: 44px; padding: 0 12px; border: 2px solid #F2F2F2; border-radius: 999px; background: #161616; color: #F2F2F2; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; box-shadow: 0 6px 20px rgba(0,0,0,.25)">IT</a>
+<a href="/" hreflang="it" lang="it" aria-label="Passa all’italiano" style="min-height: 44px; min-width: 44px; padding: 0 12px; border: 2px solid #F2F2F2; border-radius: 999px; background: #161616; color: #F2F2F2; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; box-shadow: 0 6px 20px rgba(0,0,0,.25)" class="lgb"><span>IT</span></a>
 <button class="menuBtn" data-act="toggleMenu" aria-expanded="false" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #FFE500; color: #161616; font-weight: 700; font-size: 14px; align-items: center; cursor: pointer"><span data-t="menuLabel">Menu</span></button>
 </div>
 </header>
 <dc-if data-if="menuOpen" hidden style="display:none">
 <nav class="mnav chip" aria-label="Menu" style="flex-direction: column; gap: 4px; margin: 0 clamp(20px, 5cqw, 64px) 16px; padding: 16px 24px; border-radius: 20px">
-<a href="#lavori" class="anton" style="font-size: clamp(32px, 11cqw, 44px); text-decoration: none; padding-block: 6px">Work</a>
-<a href="#about" class="anton" style="font-size: clamp(32px, 11cqw, 44px); text-decoration: none; padding-block: 6px">About</a>
-<a href="#richiesta" class="anton" style="font-size: clamp(32px, 11cqw, 44px); text-decoration: none; padding-block: 6px">Start a project</a>
+<a class="anton mn" href="#lavori" style="font-size: clamp(32px, 11cqw, 44px); text-decoration: none; padding-block: 6px">Work</a>
+<a class="anton mn" href="#about" style="font-size: clamp(32px, 11cqw, 44px); text-decoration: none; padding-block: 6px">About</a>
+<a class="anton mn" href="#richiesta" style="font-size: clamp(32px, 11cqw, 44px); text-decoration: none; padding-block: 6px">Start a project</a>
 </nav>
 </dc-if>
 </div>
@@ -107,7 +109,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div style="display: flex; flex-direction: column; gap: 24px">
 <p style="margin: 0; font-size: 17px; line-height: 1.5"><span>I design </span><strong>visual identities</strong><span> you recognise at first glance, build </span><strong>social strategies</strong><span> grounded in brand analysis, and design </span><strong>interfaces and websites</strong><span> people enjoy using. Communication Design student at Politecnico di Torino.</span></p>
 <div style="display: flex; gap: 16px; flex-wrap: wrap">
-<a href="#richiesta" style="text-decoration: none; border: 2px solid #F2F2F2; padding: 11px 20px; border-radius: 999px; font-weight: 700; min-height: 48px; display: inline-flex; align-items: center">Start a project</a>
+<a href="#richiesta" style="text-decoration: none; border: 2px solid #F2F2F2; padding: 11px 20px; border-radius: 999px; font-weight: 700; min-height: 48px; display: inline-flex; align-items: center" class="bf">Start a project</a>
+<a href="#lavori" class="a17" aria-label="Scroll to the work"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
 
 </div>
 </div>
@@ -123,7 +126,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section id="lavori" class="wrap" style="padding-block: var(--sec)">
 <div class="sh">
 <h2><span class="anton t2">Work</span><span class="ser sub">identity, graphics and web</span></h2>
-<div class="cap meta"><button type="button" class="cap ordBtn" data-act="toggleOrder" aria-label="Order: newest first. Press to show oldest first" style="min-height: 44px; padding: 0 16px; border: 2px solid #F2F2F2; border-radius: 999px; background: transparent; color: #F2F2F2; cursor: pointer"><span data-t="orderHint">Newest first ↓</span></button></div>
+<div class="cap meta"><button type="button" class="cap ordBtn bf" data-act="toggleOrder" aria-label="Order: newest first. Press to show oldest first" style="min-height: 44px; padding: 0 16px; border: 2px solid #F2F2F2; border-radius: 999px; background: transparent; color: #F2F2F2; cursor: pointer"><span data-t="orderHint">Newest first ↓</span></button></div>
 </div>
 <div class="pile" data-pile>
 
@@ -199,7 +202,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <input type="hidden" name="_subject" value="Richiesta progetto dal sito">
 <input type="hidden" name="lingua" value="en">
 <p class="formMsg" role="status" aria-live="polite"></p>
-<button type="submit" style="min-height: 52px; border: 0; border-radius: 999px; background: #161616; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer">Send the request →</button>
+<button type="submit" class="bf" style="min-height: 52px; border: 0; border-radius: 999px; background: #161616; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer">Send the request →</button>
 
 </form>
 </div>
