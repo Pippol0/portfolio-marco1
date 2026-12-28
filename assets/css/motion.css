@@ -11,7 +11,7 @@
 .bf{position:relative;isolation:isolate;overflow:hidden;transition:color .3s var(--e),border-color .3s var(--e)}
 .bf::before{content:"";position:absolute;inset:0;z-index:-1;background:#FFE500;transform:translateX(-101%);transition:transform .3s var(--e)}
 .bf:hover::before,.bf:focus-visible::before{transform:translateX(0)}
-.bf:hover,.bf:focus-visible{color:#161616!important;border-color:#FFE500!important}
+.bf.bf:hover,.bf.bf:focus-visible{color:#161616!important;border-color:#FFE500!important}
 
 /* 03 Link sottolineato */
 footer a,form label a,.lg main a{text-decoration:none;background-image:linear-gradient(#FFE500,#FFE500),linear-gradient(currentColor,currentColor);background-size:0 2px,100% 1px;background-position:0 100%,0 100%;background-repeat:no-repeat;padding-bottom:2px;transition:background-size .25s var(--e)}
