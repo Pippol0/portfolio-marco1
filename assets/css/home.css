@@ -1,0 +1,47 @@
+/* Home — About, modulo, menu e pulsante animazioni (aggiornato 28/12/2026) */
+/* About: come lavoro */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px;max-width:1100px}
+.step{border-top:2px solid #F2F2F2;padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.stN{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#FFE500;color:#161616;font-weight:700;font-size:14px}
+.step h3{margin:0;font-weight:400;text-transform:uppercase;font-size:clamp(26px,2.6cqw,34px);line-height:1}
+.step p{margin:0;font-size:17px;line-height:1.5;color:#D6D6D6}
+@container s2 (max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:28px}}
+/* Modulo richiesta */
+.rq{position:relative;background:#FFFFFF;color:#161616;border-radius:28px;padding:clamp(20px,3cqw,36px);display:flex;flex-direction:column;gap:22px;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.rqHead{display:flex;align-items:center;gap:10px;font-size:clamp(24px,2.4cqw,30px);text-transform:uppercase;line-height:1}
+.rqDot{width:14px;height:14px;border-radius:50%;background:#FFE500;box-shadow:0 0 0 2px #161616}
+.rqRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@container s2 (max-width:600px){.rqRow{grid-template-columns:minmax(0,1fr)}}
+.rf{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;min-width:0;border:0;margin:0;padding:0}
+.rf legend{padding:0;margin-bottom:10px}
+.rf input,.rf textarea{width:100%;box-sizing:border-box;border:0;border-bottom:1.5px solid #CFCFCF;border-radius:0;background:transparent;padding:10px 0;font:inherit;font-weight:500;font-size:16px;color:#161616;transition:border-color .25s var(--e),box-shadow .25s var(--e),background-color .25s var(--e)}
+.rf textarea{resize:vertical;min-height:96px}
+.rf input:hover,.rf textarea:hover{border-bottom-color:#8A8A8A}
+.rf input:focus,.rf textarea:focus{outline:none;border-bottom-color:#161616;box-shadow:0 2px 0 #FFE500}
+.opts{display:flex;flex-wrap:wrap;gap:6px 22px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-size:15px;font-weight:600}
+.opt .dt{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px #161616;transition:background-color .2s var(--e),box-shadow .2s var(--e),transform .3s var(--e)}
+.opt:hover .dt{transform:scale(1.15)}
+.opt input:checked + span .dt{background:#FFE500;box-shadow:inset 0 0 0 2px #161616;animation:d11 .5s var(--e)}
+.opt input:focus-visible + span{outline:3px solid #FFE500;outline-offset:4px;border-radius:4px}
+.rqOk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}
+.rqOk input{width:22px;height:22px;margin:0;flex-shrink:0}
+.rqSend{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border:0;border-radius:999px;background:#161616;color:#FFFFFF;font:inherit;font-weight:700;font-size:16px;padding:0 8px 0 24px;cursor:pointer}
+.rqSend span{font-weight:700}.rqSend i{width:40px;height:40px;border-radius:50%;background:#FFE500;display:inline-flex;align-items:center;justify-content:center;transition:transform .3s var(--e)}
+.rqSend:hover i{transform:translateX(4px)}
+.rq .stampa{position:absolute;right:24px;top:24px;bottom:auto;display:inline-flex;align-items:center;gap:8px;font-family:'Inter Tight',sans-serif;text-transform:none;font-size:15px;font-weight:700;color:#FFE500;background:#161616;border:0;border-radius:999px;padding:10px 16px;transform:none;animation:toast .45s var(--e) both}
+@keyframes toast{from{opacity:0;transform:translateY(-10px)}}
+.s2.still .rq .stampa{animation:none}
+/* Menu a pillola anche su tablet e telefono */
+.ls{display:none}
+@container s2 (max-width:900px){.links{font-size:15px!important}.nl{padding:11px 16px}}
+@container s2 (max-width:600px){.nav{gap:6px;padding-block:12px}.nav > a.chip{font-size:18px!important;min-height:36px!important;padding:0 10px!important;gap:4px!important}.nav > a.chip > span{width:9px!important;height:9px!important}.links{font-size:12px!important;padding:3px}.pill{top:3px;bottom:3px}.nl{padding:8px 8px}.lf{display:none}.ls{display:inline}.lgb{min-height:36px!important;min-width:36px!important;padding:0 8px!important;font-size:12px!important}}
+@container s2 (max-width:350px){.links{font-size:11px!important}.nl{padding:8px 5px}.nav > a.chip{font-size:16px!important;padding:0 8px!important}}
+
+.menuBtn,.mnav,[data-if="menuOpen"]{display:none!important}
+.mot{width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;gap:0!important;justify-content:center;transition:opacity .25s ease}
+.mot span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mot[data-hid]{opacity:0}.mot[data-hid]:hover,.mot[data-hid]:focus-visible{opacity:1}
+.rq .stampa{right:24px;top:24px}

@@ -96,7 +96,10 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
+      const tipo = $('input[name="tipo"]', form);
+      if (tipo) tipo.value = $$('input[name="tipi"]:checked', form).map((x) => x.value).join(', ');
       const data = new FormData(form);
+      data.delete('tipi');
       if (data.get('_gotcha')) return; // spam bot
       const action = form.getAttribute('action') || '';
       if (action.indexOf('FORMSPREE_ID') !== -1) {
@@ -115,7 +118,8 @@
         const old = $('.stampa', form); if (old) old.remove();
         const st = document.createElement('span');
         st.className = 'stampa'; st.setAttribute('aria-hidden', 'true');
-        st.textContent = document.documentElement.lang === 'en' ? 'Let’s print!' : 'Si stampa!';
+        st.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFE500" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+        st.appendChild(document.createTextNode(document.documentElement.lang === 'en' ? 'Let’s print!' : 'Si stampa!'));
         form.appendChild(st);
       } catch (err) {
         if (msg) msg.textContent = T.fail || 'Error';
@@ -136,6 +140,13 @@
   var html = document.documentElement;
   function scrolled() { html.classList.toggle('scrolled', window.scrollY > 40); }
   window.addEventListener('scroll', scrolled, { passive: true }); scrolled();
+  var mot = document.querySelector('.mot'), ht = 0;
+  function wake() {
+    if (!mot) return;
+    mot.removeAttribute('data-hid'); clearTimeout(ht);
+    ht = setTimeout(function () { mot.setAttribute('data-hid', ''); }, 1200);
+  }
+  window.addEventListener('scroll', wake, { passive: true }); wake();
   if (!links.length || !secs[0]) return;
   var cur = null, lock = 0;
   function movePill() {
