@@ -65,7 +65,7 @@ form .stampa{position:absolute;right:24px;bottom:84px;z-index:3;font-family:Anto
 /* 04 e 05 mentre scorri (solo dove il browser lo sa fare; altrove tutto resta fermo e visibile) */
 @supports (animation-timeline: view()){
   .t2{display:inline-block;animation:mk linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
-  .wd,.heroFoot>*,#about .ser,.colo,#richiesta .slipWrap>div>p,.pp main p{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .wd,.heroFoot>*,#about .ser,#richiesta .slipWrap>div>p,.pp main p{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
   @keyframes up{from{opacity:0;transform:translateY(24px)}}
 }
 
