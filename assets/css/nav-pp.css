@@ -1,0 +1,10 @@
+/* Menu a pillola nelle pagine dei progetti, a tutte le larghezze */
+.pp .nav .links{display:flex!important;gap:4px;align-items:center;padding:4px;background:#161616;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.pp .nl{text-decoration:none;color:#F2F2F2;padding:12px 20px;border-radius:999px;transition:background-color .3s var(--e,ease),color .3s var(--e,ease)}
+.pp .nl:hover{background:#2E2E2E}
+.pp .nl.req{background:#FFE500;color:#161616}
+.pp .mcl{background:#161616;border-radius:999px;min-height:44px;padding:0 16px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.pp .ls{display:none}
+@container pp (max-width:900px){.pp .nav .links{font-size:15px!important}.pp .nl{padding:11px 16px}}
+@container pp (max-width:600px){.pp .nav{gap:6px;padding-block:12px}.pp .mcl{font-size:18px!important;min-height:36px;padding:0 10px;gap:4px!important}.pp .mcl>span{width:9px!important;height:9px!important}.pp .nav .links{font-size:12px!important;padding:3px}.pp .nl{padding:8px 8px}.pp .lf{display:none}.pp .ls{display:inline}.pp .lgb{min-height:36px!important;min-width:36px!important;padding:0 8px!important;font-size:12px!important}}
+@container pp (max-width:350px){.pp .nav .links{font-size:11px!important}.pp .nl{padding:8px 5px}.pp .mcl{font-size:16px!important;padding:0 8px}}
