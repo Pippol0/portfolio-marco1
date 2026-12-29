@@ -80,3 +80,7 @@
 @keyframes wipB{50%{opacity:.25}}
 .still .wipDot{animation:none}
 
+
+/* La scritta "Why not?" e decorativa: non deve coprire i link del footer */
+.wn,.wq{pointer-events:none}
+footer{position:relative;z-index:2}
